@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Glam Lab | Rose Gold Beauty Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#fff9f7;color:#45302f;font-family:Montserrat,sans-serif;overflow-x:hidden}
+:root{--pink:#e8b9b8;--rose:#b87878;--cream:#fff4ef}
+a{text-decoration:none;color:inherit}
+nav{position:fixed;top:0;width:100%;z-index:99;background:#fff9f7ed;backdrop-filter:blur(15px);border-bottom:1px solid #ead5d0}
+.nav{height:78px;max-width:1250px;width:90%;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.logo{font:600 27px 'Playfair Display';color:#a96770;letter-spacing:1px}
+.logo small{display:block;text-align:center;font:9px Montserrat;letter-spacing:5px}
+.links{display:flex;gap:27px;font-size:10px;letter-spacing:1px}
+.links a:hover{color:#bd777c}
+.book{padding:14px 23px;background:#b87878;color:white;font-size:10px;letter-spacing:1px}
+.menu{display:none;background:none;border:0;font-size:25px;color:#a96770}
+.hero{min-height:100vh;padding:130px 5% 65px;background:radial-gradient(circle at 80% 40%,#f4d9d5,transparent 48%);display:flex;align-items:center}
+.wrap{max-width:1200px;margin:auto;width:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}
+.tag{font-size:10px;letter-spacing:5px;color:#b87878;margin-bottom:23px}
+h1,h2,h3{font-family:'Playfair Display',serif}
+.hero h1{font-size:clamp(50px,7vw,90px);line-height:1.03;font-weight:500;margin-bottom:25px}
+.hero h1 span{color:#b87878;font-style:italic}
+.hero p,.about p{font-size:13px;color:#806c68;line-height:2;margin-bottom:27px}
+.cta{display:inline-block;background:#b87878;color:white;padding:16px 26px;font-size:10px;letter-spacing:1.5px}
+.visual{height:570px;position:relative;perspective:1000px}
+.frame{position:absolute;inset:15px 30px;padding:10px;background:white;box-shadow:0 25px 65px #ad777733;transform-style:preserve-3d;transition:.3s}
+.frame img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.floating{position:absolute;bottom:40px;left:0;background:white;padding:20px 25px;box-shadow:0 10px 30px #0001;color:#a96770;font:22px 'Playfair Display'}
+.section{padding:100px 5%}
+.heading{text-align:center;margin-bottom:55px}
+.heading small{letter-spacing:5px;color:#b87878;font-size:10px}
+.heading h2{font-size:48px;font-weight:500;margin:13px 0}
+.heading p{font-size:12px;color:#887571}
+.about{max-width:1150px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about img{width:100%;height:480px;object-fit:cover;border-radius:180px 180px 5px 5px}
+.about h2{font-size:48px;margin-bottom:22px}
+.services{background:#fff0ec}
+.cards{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service{background:white;padding:35px 25px;border:1px solid #efdcd7;transition:.4s}
+.service:hover{transform:translateY(-10px);box-shadow:0 20px 35px #b8787822}
+.service b{font:35px 'Playfair Display';color:#c58c8b}
+.service h3{font-size:25px;margin:15px 0}
+.service p{font-size:11px;color:#887571;line-height:1.9}
+.gallery{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.photo{height:380px;overflow:hidden;position:relative;transform-style:preserve-3d;transition:transform .2s}
+.photo img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.photo:hover img{transform:scale(1.1)}
+.photo span{position:absolute;bottom:0;left:0;padding:25px;color:white;font:25px 'Playfair Display';background:linear-gradient(transparent,#0009);width:100%}
+.banner{text-align:center;padding:110px 20px;background:linear-gradient(#8f62629c,#8f62629c),url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1500') center/cover;color:white}
+.banner h2{font-size:55px;margin:15px 0}
+.banner p{font-size:12px;margin-bottom:25px}
+.contact{max-width:1150px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.contact p{font-size:13px;line-height:2.5;color:#806c68}
+iframe{width:100%;height:320px;border:0}
+footer{text-align:center;padding:40px;background:#f5e4df;color:#886c68;font-size:11px;line-height:2.5}
+.reveal{opacity:0;transform:translateY(30px);transition:1s}
+.reveal.show{opacity:1;transform:translateY(0)}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25d366;color:white;border-radius:50%;width:58px;height:58px;display:grid;place-items:center;font-size:28px;z-index:100}
+@media(max-width:800px){
+.nav .links{display:none;position:absolute;top:78px;left:0;width:100%;background:white;padding:25px;flex-direction:column;text-align:center}
+.links.active{display:flex}
+.menu{display:block}.nav>.book{display:none}
+.wrap,.about,.contact{grid-template-columns:1fr}
+.hero{text-align:center;padding-top:115px}
+.visual{height:440px}
+.cards{grid-template-columns:1fr 1fr}
+.gallery{grid-template-columns:1fr 1fr}
+.photo{height:280px}
+.section{padding:75px 5%}
+}
+@media(max-width:480px){
+.cards,.gallery{grid-template-columns:1fr}
+.photo{height:380px}
+.visual{height:390px}
+.about img{height:360px}
+}
+</style>
+</head>
+<body>
+<nav><div class="nav">
+<a class="logo" href="#">THE GLAM LAB<small>UNISEX SALON</small></a>
+<div class="links" id="links">
+<a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#gallery">GALLERY</a><a href="#contact">CONTACT</a>
+</div>
+<a class="book" href="https://wa.me/9186308881301">BOOK NOW</a>
+<button class="menu" onclick="document.getElementById('links').classList.toggle('active')">☰</button>
+</div></nav>
+
+<section class="hero" id="home"><div class="wrap">
+<div class="reveal">
+<div class="tag">BEAUTY • ELEGANCE • CONFIDENCE</div>
+<h1>Your Beauty,<br>Our <span>Passion.</span></h1>
+<p>Welcome to THE GLAM LAB UNISEX SALON. Experience exceptional beauty, luxurious bridal transformations and personalized styling.</p>
+<a class="cta" href="https://wa.me/9186308881301?text=Hello%20I%20want%20to%20book%20an%20appointment">RESERVE YOUR APPOINTMENT →</a>
+</div>
+<div class="visual" id="visual">
+<div class="frame" id="frame"><img id="heroImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1000" alt="Beauty portrait"></div>
+<div class="floating">Elegance in Every Look ✧</div>
+</div>
+</div></section>
+
+<section class="section" id="about"><div class="about reveal">
+<img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1000" alt="Beauty studio">
+<div><div class="tag">A WORLD OF BEAUTY</div><h2>Simply Beautiful.<br><span style="color:#b87878">Simply You.</span></h2>
+<p>At THE GLAM LAB, beauty is an experience. Our passion for style and creativity helps you discover a look that reflects your personality.</p>
+<p>From wedding celebrations to everyday grooming, every visit is designed around you.</p>
+<a class="cta" href="#services">DISCOVER MORE</a></div>
+</div></section>
+
+<section class="section services" id="services">
+<div class="heading reveal"><small>THE GLAM EXPERIENCE</small><h2>Our Beauty Services</h2><p>Beautiful transformations for every occasion.</p></div>
+<div class="cards">
+<div class="service reveal"><b>01</b><h3>Bridal Makeup</h3><p>Elegant bridal looks for your unforgettable moments.</p></div>
+<div class="service reveal"><b>02</b><h3>Party Makeup</h3><p>Gorgeous makeup for parties and celebrations.</p></div>
+<div class="service reveal"><b>03</b><h3>Hair Styling</h3><p>Beautiful cuts, styling and modern hair looks.</p></div>
+<div class="service reveal"><b>04</b><h3>Hair Treatments</h3><p>Professional care for beautiful-looking hair.</p></div>
+<div class="service reveal"><b>05</b><h3>Skin & Beauty</h3><p>Beauty treatments to enhance your natural glow.</p></div>
+<div class="service reveal"><b>06</b><h3>Men's Grooming</h3><p>Modern grooming and styling for men.</p></div>
+</div></section>
+
+<section class="section" id="gallery">
+<div class="heading reveal"><small>BEAUTY IN EVERY FRAME</small><h2>Our Gallery</h2></div>
+<div class="gallery">
+<div class="photo"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800" alt="Beauty portrait"><span>Natural Beauty</span></div>
+<div class="photo"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800" alt="Glam portrait"><span>Glam Looks</span></div>
+<div class="photo"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=800" alt="Elegant portrait"><span>Elegance</span></div>
+<div class="photo"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=800" alt="Beauty style"><span>Signature Style</span></div>
+<div class="photo"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800" alt="Fashion portrait"><span>Fashion</span></div>
+<div class="photo"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800" alt="Fashion beauty"><span>Glamour</span></div>
+</div></section>
+
+<section class="banner"><div class="reveal">
+<div class="tag" style="color:white">YOUR SPECIAL MOMENT</div>
+<h2>Look Beautiful. Feel Amazing.</h2>
+<p>Your next transformation is just one appointment away.</p>
+<a class="cta" href="https://wa.me/9186308881301">BOOK YOUR VISIT</a>
+</div></section>
+
+<section class="section" id="contact">
+<div class="heading"><small>COME SAY HELLO</small><h2>Visit Our Salon</h2></div>
+<div class="contact">
+<div><h2 style="font:35px 'Playfair Display';margin-bottom:20px">THE GLAM LAB</h2>
+<p>📍 Infront Of T.V.S Agency, GT Rd, Shringar Nagar, Etah, Uttar Pradesh 207001</p>
+<p>☎ <a href="tel:08630881301">086308 81301</a></p>
+<br><a class="cta" href="https://wa.me/9186308881301">WHATSAPP BOOKING</a>
+</div>
+<iframe src="https://maps.google.com/maps?q=TVS%20Agency%20Shringar%20Nagar%20Etah%20Uttar%20Pradesh&t=&z=15&output=embed" loading="lazy"></iframe>
+</div></section>
+
+<footer>THE GLAM LAB UNISEX SALON<br>Beauty • Elegance • Confidence<br>© 2026 THE GLAM LAB. All Rights Reserved.</footer>
+<a class="whatsapp" href="https://wa.me/9186308881301" aria-label="WhatsApp">☏</a>
+<script>
+const images=[
+'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1000',
+'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1000',
+'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=1000',
+'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=1000'
+];
+let n=0;
+setInterval(()=>{
+const im=document.getElementById('heroImg');
+im.style.opacity=0;
+setTimeout(()=>{n=(n+1)%images.length;im.src=images[n];im.style.opacity=1},400);
+},3200);
+const visual=document.getElementById('visual'),frame=document.getElementById('frame');
+function tilt(x,y){
+let r=visual.getBoundingClientRect();
+let dx=(x-r.left)/r.width-.5,dy=(y-r.top)/r.height-.5;
+frame.style.transform=`rotateY(${dx*20}deg) rotateX(${-dy*15}deg)`;
+}
+visual.addEventListener('mousemove',e=>tilt(e.clientX,e.clientY));
+visual.addEventListener('touchmove',e=>tilt(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+visual.addEventListener('mouseleave',()=>frame.style.transform='');
+visual.addEventListener('touchend',()=>frame.style.transform='');
+document.querySelectorAll('.photo').forEach(p=>{
+p.addEventListener('mousemove',e=>{
+let r=p.getBoundingClientRect();
+p.style.transform=`perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*15}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*15}deg)`;
+});
+p.addEventListener('mouseleave',()=>p.style.transform='');
+});
+let obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));
+</script>
+</body>
+</html>
